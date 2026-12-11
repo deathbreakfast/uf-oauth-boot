@@ -139,6 +139,7 @@ pub async fn sync_manage_delivery_permission(system: &Valence) {
     let domain = gauge::generated::PermissionDomain::new(
         false,
         None,
+        false,
         "Lepton".into(),
         Some("test domain".into()),
         now,

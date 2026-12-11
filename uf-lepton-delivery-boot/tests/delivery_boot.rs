@@ -545,11 +545,11 @@ async fn delivery_admin_group_seed_is_idempotent() {
         )
         .await
         .expect("members");
-    let super_user_edge = format!("permission_group:{}", gauge::super_user::SUPER_USER_GROUP_ID);
-    let edges = members
-        .iter()
-        .filter(|m| m.id() == super_user_edge)
-        .count();
+    let super_user_edge = format!(
+        "permission_group:{}",
+        gauge::super_user::SUPER_USER_GROUP_ID
+    );
+    let edges = members.iter().filter(|m| m.id() == super_user_edge).count();
     assert_eq!(edges, 1, "one member edge to Super User, got {members:?}");
     cell.boot.shutdown().await;
 }

@@ -157,6 +157,7 @@ pub async fn sync_manage_delivery_permission(system: &Valence) {
         Some(valence::RecordId::new("user", "system")),
         valence::RecordId::new("permission_group", "super_user_group"),
         valence::RecordId::new("permission_domain", "lepton_test_domain"),
+        None,
         uf_lepton_delivery_boot::MANAGE_DELIVERY_PERMISSION.into(),
         Some("Manage sign-in and delivery".into()),
         now,

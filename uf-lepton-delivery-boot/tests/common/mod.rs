@@ -139,6 +139,7 @@ pub async fn sync_manage_delivery_permission(system: &Valence) {
     let domain = gauge::generated::PermissionDomain::new(
         false,
         None,
+        false,
         "Lepton".into(),
         Some("test domain".into()),
         now,
@@ -154,9 +155,10 @@ pub async fn sync_manage_delivery_permission(system: &Valence) {
     .await
     .expect("upsert domain");
     let perm = gauge::generated::Permission::new(
-        valence::RecordId::new("user", "system"),
+        Some(valence::RecordId::new("user", "system")),
         valence::RecordId::new("permission_group", "super_user_group"),
         valence::RecordId::new("permission_domain", "lepton_test_domain"),
+        None,
         uf_lepton_delivery_boot::MANAGE_DELIVERY_PERMISSION.into(),
         Some("Manage sign-in and delivery".into()),
         now,
